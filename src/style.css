@@ -77,7 +77,7 @@ ul.list.cal select { height: 32px; font-size: 13px; margin-top: 4px; }
   #plate { grid-template-columns: 1fr auto; gap: 10px; height: 78px; }
   .way { font-size: 13px; position: absolute; top: 8px; }
   #station { text-align: left; font-size: 25px; padding-top: 18px; max-width: 70vw; }
-  #date, #labels { display: none; }
+  #date { display: none; }
   #clock { height: 54px; }
   #bar { bottom: 58px; max-width: 96vw; }
   #bar button { padding: 9px 10px; font-size: 14px; }

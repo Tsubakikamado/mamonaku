@@ -124,9 +124,10 @@
     $('clock').setAttribute('aria-label', hhmm(now));
     $('leds').setAttribute('aria-label', w.departures);
     board.classic = set().leds === 'classic';
+    $('labels').hidden = !!board.narrow;
     if (board.cols && !board.narrow) $('labels').replaceChildren(...['kind', 'time', 'name', 'place', 'note'].map((k, i) => { const [x, width] = board.cols[k], right = k === 'note', off = ($('glass').clientWidth - board.W * board.scale) / 2, s = el('span', { className: right ? 'r' : '' }, set().boards === 'own' ? w.columns[i] : j.columns[i], set().boards === 'both' ? el('i', {}, w.columns[i]) : null); s.style.left = `${off + (right ? x + width : x) * board.scale}px`; return s; }));
   }
-  function resize() { const g = $('glass'); board.resize(g.clientWidth, g.clientHeight, devicePixelRatio || 1); refresh(); }
+  function resize() { const g = $('glass'); $('labels').hidden = innerWidth < 1000; board.resize(g.clientWidth, g.clientHeight, devicePixelRatio || 1); refresh(); }
 
   // ---- buttons over the board ----
   let calm = 0;

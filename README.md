@@ -6,9 +6,11 @@ Your day on a Japanese station departure board. Classes, meetings and deadlines 
 
 *Mamonaku* (まもなく) means “soon”. It is the first word of the announcement before a train comes in.
 
+**[Open it in your browser](https://tsubakikamado.github.io/mamonaku/)**
+
 ## Use it
 
-Download [`index.html`](index.html) and open it. That one file is the whole program: there is nothing to install, and it never connects to the internet.
+Use it [online](https://tsubakikamado.github.io/mamonaku/), or download [`index.html`](index.html) and open it. That one file is the whole program: there is nothing to install, and your timetable never leaves your browser.
 
 - **Write your timetable**, for every week or for a single day, or **open an `.ics` file** from Google Calendar, Outlook or Apple Calendar.
 - **Five kinds of train.** Exams and deadlines run as 特急.

@@ -17,7 +17,7 @@
     }
     resize(width, height, dpr) {
       const w = Math.max(1, Math.round(width * dpr)), h = Math.max(1, Math.round(height * dpr));
-      const narrow = width < 700, pitch = Math.max(1, Math.floor(w / (narrow ? 176 : 400)));
+      const narrow = width < 1000, pitch = Math.max(1, Math.floor(w / (width < 700 ? 176 : narrow ? 260 : 400))); // narrow: two lines for each train
       this.pitch = pitch; this.W = Math.floor(w / pitch); this.H = Math.max(48, Math.floor(h / pitch)); this.narrow = narrow;
       this.canvas.width = this.W * pitch; this.canvas.height = this.H * pitch;
       this.scale = pitch / dpr;

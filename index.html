@@ -88,7 +88,7 @@ ul.list.cal select { height: 32px; font-size: 13px; margin-top: 4px; }
   #plate { grid-template-columns: 1fr auto; gap: 10px; height: 78px; }
   .way { font-size: 13px; position: absolute; top: 8px; }
   #station { text-align: left; font-size: 25px; padding-top: 18px; max-width: 70vw; }
-  #date, #labels { display: none; }
+  #date { display: none; }
   #clock { height: 54px; }
   #bar { bottom: 58px; max-width: 96vw; }
   #bar button { padding: 9px 10px; font-size: 14px; }
@@ -401,7 +401,7 @@ ul.list.cal select { height: 32px; font-size: 13px; margin-top: 4px; }
     }
     resize(width, height, dpr) {
       const w = Math.max(1, Math.round(width * dpr)), h = Math.max(1, Math.round(height * dpr));
-      const narrow = width < 700, pitch = Math.max(1, Math.floor(w / (narrow ? 176 : 400)));
+      const narrow = width < 1000, pitch = Math.max(1, Math.floor(w / (width < 700 ? 176 : narrow ? 260 : 400))); // narrow: two lines for each train
       this.pitch = pitch; this.W = Math.floor(w / pitch); this.H = Math.max(48, Math.floor(h / pitch)); this.narrow = narrow;
       this.canvas.width = this.W * pitch; this.canvas.height = this.H * pitch;
       this.scale = pitch / dpr;
@@ -672,9 +672,10 @@ ul.list.cal select { height: 32px; font-size: 13px; margin-top: 4px; }
     $('clock').setAttribute('aria-label', hhmm(now));
     $('leds').setAttribute('aria-label', w.departures);
     board.classic = set().leds === 'classic';
+    $('labels').hidden = !!board.narrow;
     if (board.cols && !board.narrow) $('labels').replaceChildren(...['kind', 'time', 'name', 'place', 'note'].map((k, i) => { const [x, width] = board.cols[k], right = k === 'note', off = ($('glass').clientWidth - board.W * board.scale) / 2, s = el('span', { className: right ? 'r' : '' }, set().boards === 'own' ? w.columns[i] : j.columns[i], set().boards === 'both' ? el('i', {}, w.columns[i]) : null); s.style.left = `${off + (right ? x + width : x) * board.scale}px`; return s; }));
   }
-  function resize() { const g = $('glass'); board.resize(g.clientWidth, g.clientHeight, devicePixelRatio || 1); refresh(); }
+  function resize() { const g = $('glass'); $('labels').hidden = innerWidth < 1000; board.resize(g.clientWidth, g.clientHeight, devicePixelRatio || 1); refresh(); }
 
   // ---- buttons over the board ----
   let calm = 0;
